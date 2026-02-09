@@ -57,8 +57,8 @@ docker run -p 8080:8080 --name localai-amlan localai-amlan-edition
 
 1. Clone this repository:
    ```bash
-   git clone [YOUR_REPO_URL]
-   cd LocalAI-master
+   git clone https://github.com/Amlan-109/LocalAI-Amlan-Edition.git
+   cd LocalAI-Amlan-Edition
    ```
 
 2. Build the Docker image locally:
