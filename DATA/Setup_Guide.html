@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalAI (Amlan Edition) - Setup Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            border-left: 5px solid #3498db;
+            padding-left: 10px;
+        }
+        h3 {
+            color: #7f8c8d;
+        }
+        code {
+            background-color: #f1f2f6;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #c0392b;
+        }
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .note {
+            background-color: #ffeaa7;
+            border-left: 5px solid #fdcb6e;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.8em;
+            color: #bdc3c7;
+        }
+        ul {
+            list-style-type: circle;
+        }
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+            a {
+                text-decoration: none;
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>LocalAI (Amlan Edition) - Setup Guide</h1>
+        <p><strong>Version:</strong> 1.0.0 (Custom Build)</p>
+        <p><strong>Author:</strong> Amlan Mallick</p>
+        <p><strong>Date:</strong> February 09, 2026</p>
+
+        <h2>1. Project Overview</h2>
+        <p>
+            LocalAI (Amlan Edition) is a customized version of the open-source LocalAI project, tailored specifically 
+            by Amlan Mallick. It serves as a drop-in replacement for OpenAI's API, allowing you to run Large Language Models (LLMs), 
+            generate images, and synthesize audio locally on your own hardware without needing a GPU.
+        </p>
+        <p>This customized version includes specialized branding, a dedicated Author portfolio page, and enhanced UI elements.</p>
+
+        <h2>2. Technologies Used</h2>
+        <ul>
+            <li><strong>Backend:</strong> Go (Golang) - High performance server handling API requests.</li>
+            <li><strong>Frontend:</strong> HTML Templates with Tailwind CSS & Alpine.js - Lightweight, responsive UI.</li>
+            <li><strong>Containerization:</strong> Docker - Provides a consistent environment across all operating systems.</li>
+            <li><strong>Inference Engine:</strong> C++/Python bindings (llama.cpp, etc.) for running AI models.</li>
+        </ul>
+
+        <h2>3. Prerequisites</h2>
+        <p>To run this project on any computer (Windows, Mac, or Linux), you need:</p>
+        <ul>
+            <li><strong>Docker Desktop:</strong> Essential for building and running the container. (Installation required)</li>
+            <li><strong>Git (Optional):</strong> For cloning the repository.</li>
+            <li><strong>16GB+ RAM (Recommended):</strong> Running AI models requires memory.</li>
+        </ul>
+
+        <h2>4. Installation Steps (Any Computer)</h2>
+        
+        <h3>Step 1: Get the Code</h3>
+        <p>Download the project source code directly or clone it from the repository.</p>
+        <pre>git clone https://github.com/Amlan-109/LocalAI-master.git
+cd LocalAI-master</pre>
+
+        <h3>Step 2: Build the Docker Image</h3>
+        <p>Use Docker to compile the application into a standalone image. This creates a portable package containing everything needed to run LocalAI.</p>
+        <pre>docker build -t localai-amlan .</pre>
+        <div class="note">
+            <strong>Note:</strong> This process may take 5-15 minutes depending on your internet speed, as it downloads dependencies and compiles the source code.
+        </div>
+
+        <h3>Step 3: Run the Application</h3>
+        <p>Start the container using the image you just built. We map port 8080 so you can access it in your browser.</p>
+        <pre>docker run -p 8080:8080 --name local-ai-amlan -ti localai-amlan</pre>
+
+        <h2>5. Accessing the Features</h2>
+        <p>Once the container is running, open your web browser:</p>
+        <ul>
+            <li><strong>Main Interface:</strong> <a href="http://localhost:8080">http://localhost:8080</a></li>
+            <li><strong>Author Portfolio:</strong> <a href="https://dev-portfolio-showcase-v1.web.app/" target="_blank">https://dev-portfolio-showcase-v1.web.app/</a></li>
+            <li><strong>API Endpoint:</strong> <a href="http://localhost:8080/v1/chat/completions">http://localhost:8080/v1/chat/completions</a></li>
+        </ul>
+
+        <h2>6. Troubleshooting</h2>
+        <ul>
+            <li><strong>Port Conflict:</strong> If port 8080 is already in use, change the command to use a different port (e.g., 9090):
+                <code>docker run -p 9090:8080 ...</code>
+            </li>
+            <li><strong>Models Not Found:</strong> You may need to mount a volume to store models persistently:
+                <code>-v ./models:/build/models</code>
+            </li>
+        </ul>
+
+        <div class="footer">
+            &copy; 2023-2026 Amlan Mallick. All Rights Reserved.
+        </div>
+    </div>
+
+    <script>
+        // Optional: Auto-print dialog on load
+        // window.onload = function() { window.print(); }
+    </script>
+</body>
+</html>
